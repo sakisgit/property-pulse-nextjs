@@ -1,9 +1,12 @@
 
 import React from 'react';
 
-const PropertyPage = () => {
+const PropertyPage = async ({params}) => {
+
+    const { id } = await params;
+
   return (
-    <div>PropertyPage1</div>
+    <div>PropertyPage {id}</div>
   )
 }
 
