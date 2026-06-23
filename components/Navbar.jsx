@@ -57,7 +57,7 @@ const Navbar = () => {
 
             {/* Logo */}
             <Link 
-              className="flex flex-shrink-0 items-center" 
+              className="flex shrink-0 items-center" 
               href="/"
             >
               <Image

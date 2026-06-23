@@ -19,7 +19,6 @@ const PropertiesPage = () => {
                 ))
               }
           </div>
-
         ) }
       </div>
     </section>
