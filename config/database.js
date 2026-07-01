@@ -1,7 +1,5 @@
 
 import mongoose from "mongoose";
-import { processFetch } from "next/dist/client/components/router-reducer/fetch-server-response";
-import { TbRuler } from "react-icons/tb";
 
 let connected = false;
 
