@@ -12,7 +12,7 @@ import { FaGoogle } from 'react-icons/fa';
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen ] = useState(false); 
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false); 
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   const pathname = usePathname();
   
@@ -121,7 +121,7 @@ const Navbar = () => {
             <div
               className="absolute inset-y-0 right-0 flex items-center pr-2 md:static md:inset-auto md:ml-6 md:pr-0"
             >
-              <Link href="messages" className="relative group">
+              <Link href="/messages" className="relative group">
                 <button
                   type="button"
                   className="relative rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800"
@@ -189,6 +189,7 @@ const Navbar = () => {
                         role="menuitem"
                         tabIndex="-1"
                         id="user-menu-item-0"
+                        onClick={() => setIsProfileMenuOpen(false)}
                       >
                           Your Profile
                       </Link>
@@ -198,6 +199,7 @@ const Navbar = () => {
                         role="menuitem"
                         tabIndex="-1"
                         id="user-menu-item-2"
+                        onClick={() => setIsProfileMenuOpen(false)}
                       >
                         Saved Properties
                       </Link>
@@ -248,7 +250,7 @@ const Navbar = () => {
                 <button
                   className="flex items-center text-white bg-gray-700 hover:bg-gray-900 hover:text-white rounded-md px-3 py-2 my-5"
                 >
-                  <i className="fa-brands fa-google mr-2"></i>
+                  <FaGoogle className="text-white mr-2" />
                   <span>Login or Register</span>
                 </button>
               )}
