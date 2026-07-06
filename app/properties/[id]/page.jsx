@@ -1,4 +1,6 @@
 
+'use client'
+
 import React from 'react';
 import PropertyHeaderImage from '@/components/PropertyHeaderImage';
 import PropertyDetails from '@/components/PropertyDetails';
