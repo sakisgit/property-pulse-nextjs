@@ -1,7 +1,4 @@
 
-'use client'
-
-import React from 'react';
 import PropertyHeaderImage from '@/components/PropertyHeaderImage';
 import PropertyDetails from '@/components/PropertyDetails';
 import connectDB from '@/config/database';
@@ -32,8 +29,9 @@ const PropertyPage = async ({params}) => {
       </section>
       <section className="bg-blue-50">
         <div className="container m-auto py-10 px-6">
-          <div className="grid grid-cols-1 md:grid-cols-70/30 w-full gap-6"> </div>
-            <PropertyDetails  property={property}/>
+          <div className="grid grid-cols-1 md:grid-cols-70/30 w-full gap-6">
+            <PropertyDetails property={property}/>
+          </div>
         </div>
       </section>
     </>
