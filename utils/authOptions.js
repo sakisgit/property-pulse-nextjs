@@ -8,7 +8,7 @@ export const authOptions = {
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
             authorization: {
                 params: {
-                    prompt: 'constent',
+                    prompt: 'consent',
                     access_type: 'offline',
                     response_type: 'code'
                 }
