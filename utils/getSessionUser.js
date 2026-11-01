@@ -6,7 +6,7 @@ export const getSessionUser = async () => {
 
     const session = await getServerSession(authOptions);
 
-    if(!session || !session.User) {
+    if(!session || !session.user) {
         return null;
     };
 

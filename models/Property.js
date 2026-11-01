@@ -50,7 +50,7 @@ const PropertySchema = new Schema ({
    seller_info: {
         name: String,
         email: String,
-        phone: Number,
+        phone: String,
    },
    images: [
         {
