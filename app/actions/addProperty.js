@@ -1,36 +1,12 @@
 
 'use server';
 
-import { mkdir, writeFile } from 'fs/promises';
-import path from 'path';
-import crypto from 'crypto';
 import connectDB from "@/config/database";
 import Property from "@/models/Property";
 import { getSessionUser } from "@/utils/getSessionUser";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-
-const ALLOWED_IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif']);
-
-async function savePropertyImages(imageFiles) {
-    const uploadDir = path.join(process.cwd(), 'public', 'images', 'properties');
-    await mkdir(uploadDir, { recursive: true });
-
-    const savedNames = [];
-
-    for (const imageFile of imageFiles) {
-        const bytes = await imageFile.arrayBuffer();
-        const buffer = Buffer.from(bytes);
-        const ext = path.extname(imageFile.name || '').toLowerCase();
-        const safeExt = ALLOWED_IMAGE_EXTS.has(ext) ? ext : '.jpg';
-        const filename = `${crypto.randomUUID()}${safeExt}`;
-
-        await writeFile(path.join(uploadDir, filename), buffer);
-        savedNames.push(filename);
-    }
-
-    return savedNames;
-}
+import cloudinary from '@/config/cloudinary';
 
 async function addProperty(formData) {
     await connectDB();
@@ -48,7 +24,6 @@ async function addProperty(formData) {
     const imageFiles = formData
         .getAll('images')
         .filter((image) => image instanceof File && image.size > 0);
-    const images = await savePropertyImages(imageFiles);
    
     const propertyData = {
         owner: userId,
@@ -75,8 +50,30 @@ async function addProperty(formData) {
             email:formData.get('seller_info.email'),
             phone:formData.get('seller_info.phone'),
         },
-        images,
+
     };
+
+    const imageUrls = [];
+
+    for (const imageFile of imageFiles) {
+        const imageBuffer = await imageFile.arrayBuffer();
+        const imageArray = Array.from(new Uint8Array(imageBuffer));
+        const imageData = Buffer.from(imageArray);
+
+        // Convert to base64
+        const imageBase64 = imageData.toString('base64');
+
+        // Make request to cloudinary
+        const result = await cloudinary.uploader.upload(`data:image/png;base64,${imageBase64}`,{
+            folder: 'propertypulse'
+        });
+
+        imageUrls.push(result.secure_url);
+    };
+
+    propertyData.images = imageUrls;
+
+    
     
     const newProperty = new Property(propertyData);
     await newProperty.save();
