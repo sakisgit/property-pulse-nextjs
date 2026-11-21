@@ -1,10 +1,13 @@
 
 import Link from 'next/link';
+import { connection } from 'next/server';
 import PropertyCard from './PropertyCard';
 import connectDB from '@/config/database';
 import Property from '@/models/Property';
 
 const HomeProperties = async () => {
+    // Render at request time so recent properties come from the database
+    await connection();
     await connectDB();
 
     const recentProperties = await Property.find({})
