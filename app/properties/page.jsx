@@ -1,11 +1,14 @@
 
 import React from 'react';
+import { connection } from 'next/server';
 import PropertyCard from '@/components/PropertyCard';
 import connectDB from '@/config/database';
 import Property from '@/models/Property';
 
 const PropertiesPage = async () => {
 
+  // Render at request time so the list always reflects the database
+  await connection();
   await connectDB();
   const properties = await Property.find({}).lean();
 
