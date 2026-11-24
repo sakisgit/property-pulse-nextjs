@@ -1,9 +1,12 @@
 
 import React from 'react';
+import updateProperty from '@/app/actions/updateProperty';
 
 function PropertyEditForm({property}) {
+  const updatePropertyById = updateProperty.bind(null, property._id);
+
   return (
-    <form>
+    <form action={updatePropertyById}>
         <h2 className="text-3xl text-center font-semibold mb-6">
           Edit Property
         </h2>

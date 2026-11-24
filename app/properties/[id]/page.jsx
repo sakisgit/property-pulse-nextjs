@@ -15,15 +15,16 @@ const PropertyPage = async ({params}) => {
   await connectDB();
 
   const propertyDoc = await Property.findById(id).lean();
-  const property = convertToSerializableObject(propertyDoc);
 
-  if(!property) {
+  if(!propertyDoc) {
     return (
       <h1 className='text-center text-2xl font-bold mt-10'>
         Property Not Found
       </h1>
     );
   };
+
+  const property = convertToSerializableObject(propertyDoc);
 
   return (
     <>
