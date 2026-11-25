@@ -4,8 +4,7 @@
 import connectDB from "@/config/database";
 import User from "@/models/User";
 import { getSessionUser, getSessionUser } from "@/utils/getSessionUser";
-import { revalidatePath, revalidateTag } from "next/cache";
-import { IoIosRadioButtonOff } from "react-icons/io";
+import { revalidatePath } from "next/cache";
 
 async function bookmarkProperty(propertyId) {
     await connectDB();

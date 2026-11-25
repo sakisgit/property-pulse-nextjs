@@ -1,5 +1,9 @@
 
+'use client';
+
 import React from 'react';
+import bookmarkProperty from '@/app/actions/bookmarkProperty';
+import { toast } from 'react-toastify';
 import { FaBookmark } from 'react-icons/fa';
 
 
