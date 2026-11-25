@@ -3,7 +3,7 @@
 
 import connectDB from "@/config/database";
 import User from "@/models/User";
-import { getSessionUser, getSessionUser } from "@/utils/getSessionUser";
+import { getSessionUser } from "@/utils/getSessionUser";
 import { revalidatePath } from "next/cache";
 
 async function bookmarkProperty(propertyId) {
@@ -19,7 +19,7 @@ async function bookmarkProperty(propertyId) {
 
     const user = await User.findById(userId);
 
-    const isBookmarked = user.bookmarks.includes(propertyId);
+    let isBookmarked =user.bookmarks.includes(propertyId);
 
     let message;
 
@@ -30,7 +30,7 @@ async function bookmarkProperty(propertyId) {
         isBookmarked= false;
     } else {
         // If not bookmarked, then add
-        user.bookmarks.pull(propertyId);
+        user.bookmarks.push(propertyId);
         message = 'Bookmarked Added';
         isBookmarked= true; 
     };
