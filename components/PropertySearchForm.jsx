@@ -17,9 +17,10 @@ const PropertySearchForm = () => {
         if(location === '' && propertyType ==='All') {
             router.push('/properties');
         } else {
-            const query = `?location=${location}&propertyTyper=${propertyType}`;
+            // URLSearchParams encodes spaces/special characters (e.g. "Cabin Or Cottage")
+            const query = new URLSearchParams({ location, propertyType }).toString();
 
-            router.push(`/properties/search-results${query}`);
+            router.push(`/properties/search-results?${query}`);
         };
         
     };
