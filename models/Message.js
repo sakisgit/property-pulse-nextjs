@@ -20,11 +20,11 @@ const MessageSchema = new Schema (
         },
         name: {
             type: String,
-            rewuired: [true, 'Name is required']
+            required: [true, 'Name is required']
         },
         email: {
             type: String,
-            rewuired: [true, 'Email is required']
+            required: [true, 'Email is required']
         },
         phone: String,
         body: String,
