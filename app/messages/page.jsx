@@ -8,11 +8,15 @@ import { getSessionUser } from '@/utils/getSessionUser';
 import MessageCard from '@/components/MessageCard';
 
 const MessagesPage = async() => {
-    connectDB();
+    await connectDB();
 
-    const sessionUser= await getSessionUser();
+    const sessionUser = await getSessionUser();
 
-    const {userId} = sessionUser;
+    if (!sessionUser || !sessionUser.userId) {
+        return <p className='text-center py-24'>You must be signed in to view your messages</p>;
+    }
+
+    const { userId } = sessionUser;
 
     const readMessages = await Message.find({recipient: userId, read:true})
         .sort({createdAt: -1})
@@ -28,22 +32,22 @@ const MessagesPage = async() => {
     
     const messages = [...unreadMessages, ...readMessages].map((messageDoc)=>{
         const message = convertToSerializableObject(messageDoc);
-        messageDoc.sender = convertToSerializableObject(messageDoc.sender);
-        messageDoc.property = convertToSerializableObject(messageDoc.property);
+        if (message.sender) message.sender = convertToSerializableObject(message.sender);
+        if (message.property) message.property = convertToSerializableObject(message.property);
         return message;
     }) 
 
 
   return (
     <section className='bg-blue-50'>
-        <div className=' conntainer m-auto py-24 max-w-6xl'>
+        <div className=' container m-auto py-24 max-w-6xl'>
             <div className="bg-white px-6 py-8 mb-4 shadow-md rounded-md border m-4 md:m-0">
                 <h1 className="text-3xl font-bold mb-4">Your Messages</h1>
 
                 <div className='space-y-4'>
                     { messages.length=== 0 ? (<p>You have no messages</p>) : (
                         messages.map((message)=> (
-                            <MessageCard key={message._id} message={message.name}/>
+                            <MessageCard key={message._id} message={message}/>
                         ))
                     )}
                 </div>
