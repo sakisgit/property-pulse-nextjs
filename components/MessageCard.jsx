@@ -6,21 +6,30 @@ import { useState } from 'react';
 import { toast } from 'react-toastify';
 import markMessageAsRead from '@/app/actions/markMessageAsRead';
 import deleteMessage from '@/app/actions/deleteMessage';
+import { useGlobalContext } from '@/context/GlobalContext';
 
 const MessageCard = ({message}) => {
     const [isRead, setIsRead] = useState(message.read);
     const [isDeleted, setIsDeleted] = useState(false);
 
+    const {setUnreadCount } =useGlobalContext();
+
     const handleReadClick = async() => {
         const read = await markMessageAsRead(message._id);
 
         setIsRead(read);
+        setUnreadCount((prevCount)=> (
+            read ? prevCount - 1 : prevCount + 1
+        ));
         toast.success(`Marked As ${read ? 'Read' : 'New'}`);
     };
 
     const handleDeleteClick = async() => {
         await deleteMessage(message._id);
         setIsDeleted(true);
+        setUnreadCount((prevCount)=> (
+            isRead ? prevCount : prevCount - 1
+        ));
         toast.success('Message Deleted');
     };
 
@@ -30,7 +39,7 @@ const MessageCard = ({message}) => {
   return (
     <div className='relative bg-white p-4 rounded-md shadow-md border border-gray-200'>
         { !isRead && (
-            <div className='absolute top-2 right-2 bg-yellow-500 text-white px-2 py-1 rounded-md'>New</div>
+            <div className='absolute top-2 right-2 bg-green-500 text-white px-2 py-1 rounded-md'>New</div>
         )}
         <h2 className="text-xl mb-4">
             <span className='font-bold'>Property Inquiry:</span>{' '}
