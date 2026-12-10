@@ -23,7 +23,7 @@ const Propertyimages = ( { images }) => {
                                 ref={ref}
                                 onClick={open}
                                 alt=''
-                                className='object-cover h-[400px] mx-auto rounded-xl cursor-pointer'
+                                className='object-cover h-[400px] w-auto mx-auto rounded-xl cursor-pointer'
                                 width={1800}
                                 height= {400}
                                 priority= {true}
