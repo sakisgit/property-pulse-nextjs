@@ -4,13 +4,21 @@ import { connection } from 'next/server';
 import PropertyCard from '@/components/PropertyCard';
 import connectDB from '@/config/database';
 import Property from '@/models/Property';
+import Pagination from '@/components/Pagination';
 
-const PropertiesPage = async () => {
+const PropertiesPage = async ({ searchParams }) => {
+  // searchParams is a Promise in this Next.js version – await it first
+  const params = await searchParams;
+  const page = Math.max(1, Number(params.page) || 1);
+  const pageSize = Math.max(1, Number(params.pageSize) || 2);
 
   // Render at request time so the list always reflects the database
   await connection();
   await connectDB();
-  const properties = await Property.find({}).lean();
+  const skip = (page - 1) * pageSize;
+
+  const total = await Property.countDocuments({});
+  const properties = await Property.find({}).skip(skip).limit(pageSize).lean();
 
   
   return (
@@ -28,6 +36,7 @@ const PropertiesPage = async () => {
               }
           </div>
         ) }
+        <Pagination page={page} pageSize={pageSize} totalItems={total} />
       </div>
     </section>
   )
